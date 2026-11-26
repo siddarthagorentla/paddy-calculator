@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Murali Krishna Rice Mill</title>
+<style>
+:root{--g9:#0f3d2a;--g7:#1b5e3f;--g6:#237a52;--g1:#e3f1e8;--g0:#f1f8f3;--gold:#c9962b;--gold1:#faf0d4;--ink:#16221b;--mut:#5d6e63;--line:#dbe6de;--bg:#eef3ee;--red:#b3261e;--red1:#fdecea;--sh:0 1px 2px rgba(15,61,42,.06),0 6px 20px rgba(15,61,42,.07)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI","Nirmala UI","Noto Sans Telugu",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(160deg,var(--g9),var(--g7));color:#fff;padding:26px 18px 60px;text-align:center}
+header h1{font-size:clamp(1.5rem,5vw,2.1rem)}header p{opacity:.82;margin-top:4px;font-size:.95rem}
+main{max-width:1080px;margin:-38px auto 30px;padding:0 14px;display:grid;gap:16px}
+@media(min-width:900px){main{grid-template-columns:1fr 1fr;align-items:start}.sticky{position:sticky;top:12px}}
+.col{display:grid;gap:16px}
+.card{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:18px}
+.card h2{font-size:1.05rem;color:var(--g9);margin-bottom:12px;padding-bottom:9px;border-bottom:2px solid var(--g1)}
+.field{margin-bottom:13px}.field:last-child{margin-bottom:0}
+label{display:block;font-size:.88rem;font-weight:600;color:var(--g9);margin-bottom:5px}
+.req{color:var(--red)}
+.wrap{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:border-color .15s,box-shadow .15s}
+.wrap:focus-within{border-color:var(--g6);box-shadow:0 0 0 3px rgba(35,122,82,.18)}
+.wrap.bad{border-color:var(--red)}.wrap.ro{background:var(--g0)}
+.aff{display:flex;align-items:center;padding:0 12px;background:var(--g0);color:var(--mut);font-size:.9rem;white-space:nowrap}
+input,select{font:inherit;font-size:1.05rem;color:var(--ink)}
+.wrap input,.wrap select{flex:1;min-width:0;border:0;outline:0;padding:13px 12px;min-height:48px;background:transparent}
+.wrap input[readonly]{color:var(--g7);font-weight:600}
+.err{color:var(--red);font-size:.8rem;margin-top:4px;display:none}.invalid .err{display:block}
+.hint{font-size:.78rem;color:var(--mut);margin-top:4px}
+.fixed{display:flex;justify-content:space-between;background:var(--gold1);border-radius:12px;padding:12px 14px;font-size:.92rem}.fixed b{color:#7a5a10}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details{margin-top:12px;font-size:.9rem}summary{cursor:pointer;color:var(--g7);font-weight:600;min-height:32px}
+details pre{background:var(--g0);border-radius:10px;padding:12px;font-size:.78rem;overflow-x:auto;margin-top:8px;line-height:1.5}
+.lblgrid{display:grid;gap:8px;margin-top:10px}.lblgrid input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:.95rem}
+.lblgrid span{font-size:.78rem;color:var(--mut)}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:52px;cursor:pointer;transition:transform .1s,background .15s}
+button:active{transform:scale(.98)}button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.actions{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.primary{background:var(--g7);color:#fff;font-size:1.05rem;box-shadow:0 4px 12px rgba(27,94,63,.3)}.primary:hover{background:var(--g6)}
+.sec{background:#fff;color:var(--g9);border:1.5px solid var(--line)}
+.pr{grid-column:1/-1;background:var(--gold1);color:#6b4d0c}
+.notice{background:var(--red1);color:var(--red);border-radius:12px;padding:12px 14px;font-size:.9rem;display:none}.notice.show{display:block}
+
+/* Weight flow */
+.flow{list-style:none;padding:0}
+.flow li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.flow li:last-child{border:0}.flow li span:first-child{color:var(--mut)}.flow li span:last-child{font-weight:600;text-align:right}
+.flow .sub{display:block;font-size:.74rem;color:#8a9a8f;font-weight:400}
+.flow li.key{background:var(--g1);border-radius:10px;padding:10px;border:0;margin:4px 0}.flow li.key span:first-child{color:var(--g9);font-weight:700}
+
+/* Settlement sheet */
+.hero{background:linear-gradient(160deg,var(--g9),var(--g7));color:#fff;border-radius:16px;padding:20px 16px;text-align:center;box-shadow:var(--sh)}
+.hero .l{font-size:.85rem;opacity:.85}.hero .a{font-size:clamp(2.2rem,10vw,3.3rem);font-weight:800;word-break:break-word}.hero.empty .a{opacity:.45}
+.sheet{font-variant-numeric:tabular-nums}
+.sheet h3{text-align:center;color:var(--g9);letter-spacing:2px;font-size:1rem;margin-bottom:2px}
+.sheet .meta{text-align:center;font-size:.78rem;color:var(--mut);margin-bottom:10px}
+.sheet .bar{border-top:2px solid var(--g9);margin:10px 0 4px}
+.sheet .cap{font-size:.78rem;font-weight:700;color:var(--g9);letter-spacing:1.5px;text-align:center;margin:6px 0 2px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:.93rem;border-bottom:1px dotted var(--line)}
+.line span:first-child{color:var(--mut)}.line span:last-child{font-weight:600;text-align:right}
+.line .sub{display:block;font-size:.72rem;color:#8a9a8f;font-weight:400}
+.line.cut span:last-child{color:var(--red)}.line.in span:last-child{color:var(--g7)}
+.line.tot{border:0;border-top:2px solid var(--red);margin-top:4px;padding-top:9px;font-size:1.05rem}.line.tot span:first-child{color:var(--red);font-weight:800}
+.line.fin{background:var(--g1);border:0;border-radius:10px;padding:12px;margin-top:8px;font-size:1.15rem}.line.fin span:first-child{color:var(--g9);font-weight:800}
+.eq{text-align:center;font-size:.76rem;color:var(--mut);margin:6px 0}
+table.sh{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+table.sh th{font-size:.74rem;color:var(--mut);text-align:right;border-bottom:2px solid var(--g9);padding:6px 4px}
+table.sh th:first-child,table.sh td:first-child{text-align:left}
+table.sh td{padding:8px 4px;border-bottom:1px dotted var(--line);text-align:right;font-weight:600;vertical-align:top}
+table.sh td:first-child{color:var(--mut);font-weight:400}
+table.sh .sub{display:block;font-size:.72rem;color:#8a9a8f}
+table.sh tr.tw td{background:var(--g1);color:var(--g9);font-weight:800;border:0}
+table.sh tr.nw td{border-top:1px solid var(--g9)}
+table.sh tr.pv td{color:var(--g7);font-weight:800;font-size:1rem}
+table.sh tr.cap td{text-align:center;font-weight:700;color:var(--g9);letter-spacing:1.5px;font-size:.78rem;border:0;padding-top:14px}
+table.sh tr.cut td:last-child{color:var(--red)}
+table.sh tr.tot td{border-top:2px solid var(--red);color:var(--red);font-weight:800;font-size:1rem}
+table.sh tr.fin td{background:var(--g1);color:var(--g9);font-weight:800;font-size:1.1rem;border:0;padding:12px 6px}
+table.sh .num2{white-space:nowrap}
+.tw{overflow-x:auto}.lg{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.lg th{background:var(--g1);color:var(--g9);text-align:right;padding:9px 8px;font-size:.82rem}.lg th:first-child,.lg td:first-child{text-align:left}
+.lg td{padding:8px;border-bottom:1px dotted var(--line);text-align:right}.lg td:last-child{color:var(--red);font-weight:600}
+.lg tr.k td{font-weight:700;background:var(--g0)}.lg tr.t td{border-top:2px solid var(--red);font-weight:800;font-size:1rem}
+footer{text-align:center;color:var(--mut);font-size:.78rem;padding:0 14px 26px}
+@media print{body{background:#fff}header,.inp,.hero,footer,.notice{display:none!important}main{display:block;margin:0;max-width:none;padding:0}.card{box-shadow:none;border:1px solid #999}.sticky{position:static}.line.fin{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.te{font-weight:600;color:#8a6a1a;font-size:.84em}.hero .te{color:#f4d98a}.sheet h3 .te{letter-spacing:0}
+</style>
+</head>
+<body>
+<header><h1>🌾 MURALI KRISHNA RICE MILL</h1><p>మురళీ కృష్ణ రైస్ మిల్లు</p><p>Weight • Rate • Cutting • Final Settlement · తూకం • రేటు • కటింగ్ • తుది లెక్క</p></header>
+
+<main>
+<form class="col inp" id="form" novalidate autocomplete="off">
+
+  <section class="card">
+    <h2>🌾 Paddy Details <small class="te">ధాన్యం వివరాలు</small></h2>
+    <div class="field"><label for="pname">Name <small class="te">పేరు</small></label><div class="wrap"><input id="pname" type="text" maxlength="60" placeholder="Seller / party name"></div></div>
+    <div class="field"><label for="grain">Grain type <small class="te">ధాన్యం రకం</small></label><div class="wrap"><input id="grain" type="text" list="grains" maxlength="40" placeholder="e.g. KNM, BPT"><datalist id="grains"><option value="KNM"><option value="BPT"></datalist></div></div>
+    <div class="field"><label for="sdate">Date <small class="te">తేదీ</small></label><div class="wrap"><input id="sdate" type="date"></div><div class="hint">Set to today automatically. Change it if needed.</div></div>
+    <div class="field" data-k="bags"><label for="bags">Number of bags <small class="te">బస్తాల సంఖ్య</small> <span class="req">*</span></label>
+      <div class="wrap"><input id="bags" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 154"><span class="aff">bags</span></div><div class="err"></div></div>
+    <input type="hidden" id="basis" value="wb">
+    <div class="field" data-k="wbw" id="wbBox"><label for="wbw"><span data-l="wb">WB</span> weight <small class="te">తూకం (కిలోలు)</small> <span class="req">*</span></label>
+      <div class="wrap"><input id="wbw" type="number" inputmode="decimal" min="0" step="any" placeholder="actual kg from weigh bridge"><span class="aff">kg</span></div><div class="err"></div>
+      <div class="hint">Total weight from the weigh bridge.</div></div>
+    <div class="field"><label for="cutm">Cutting <small class="te">కటింగ్</small></label><div class="wrap"><select id="cutm"><option value="ton">5 kg per metric ton</option><option value="bag">kg per bag (you enter)</option><option value="man">Enter cutting in kg</option><option value="all">All 3 together (add up)</option></select></div></div>
+    <div class="field" data-k="cutt" id="cutTonBox" hidden><label for="cutt">Cutting per ton (kg) <small class="te">టన్నుకు కటింగ్ (కిలోలు)</small></label>
+      <div class="wrap"><input id="cutt" type="number" inputmode="decimal" min="0" step="any" value="5"><span class="aff">kg / ton</span></div><div class="err"></div><div class="hint">All 3 mode: per ton + per bag + manual kg are added together. Leave any blank (or 0) to skip it.</div></div>
+    <div class="field" data-k="cutk" id="cutBox" hidden><label for="cutk">Cutting (kg) <small class="te">కటింగ్ (కిలోలు)</small> <span class="req">*</span></label>
+      <div class="wrap"><input id="cutk" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 119"><span class="aff">kg</span></div><div class="err"></div></div>
+    <div class="field" data-k="cutb" id="cutBagBox" hidden><label for="cutb">Cutting per bag (kg) <small class="te">బస్తాకు కటింగ్ (కిలోలు)</small> <span class="req">*</span></label>
+      <div class="wrap"><input id="cutb" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1.5"><span class="aff">kg / bag</span></div><div class="err"></div><div class="hint">Cutting = number of bags × this value.</div></div>
+    <div class="field" data-k="rate"><label for="rate">Paddy rate <small class="te">ధాన్యం రేటు (క్వింటాకు)</small> <span class="req">*</span></label>
+      <div class="wrap"><span class="aff">₹</span><input id="rate" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 2500"><span class="aff">per quintal</span></div><div class="err"></div></div>
+    <details><summary>How the settlement is calculated</summary><pre>WEIGH BRIDGE WEIGHT (kg)
+  ↓ GROSS WEIGHT
+  ↓ − CUTTING (tons × 5 kg)
+  ↓ NET WEIGHT ÷ 100 = QUINTALS
+  ↓ × PADDY RATE = PADDY VALUE
+  ↓ − Hamali, Tonnage, WB, LF,
+      Commission, CD, Other
+  ↓ = TOTAL CUT
+FINAL = PADDY VALUE − TOTAL CUT</pre></details>
+  </section>
+
+  <section class="card">
+    <h2>📋 Deductions <small class="te">తగ్గింపులు</small></h2>
+    <div class="field" data-k="ham"><label for="ham"><span data-l="ham">Hamali</span> per bag <small class="te">హమాలీ (బస్తాకు)</small></label>
+      <div class="wrap"><span class="aff">₹</span><input id="ham" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><span class="aff">per bag</span></div><div class="err"></div></div>
+    <div class="field" data-k="tonr"><label for="tonr"><span data-l="ton">Tonnage</span> rate <small class="te">టన్నేజ్ రేటు</small></label><div class="wrap"><span class="aff">₹</span><input id="tonr" type="number" inputmode="decimal" min="0" step="any" value="80"><span class="aff">per ton</span></div><div class="err"></div><div class="hint">Standard ₹80 per ton. Set 0 if not charged.</div></div>
+    <div class="field" data-k="wb"><label for="wb"><span data-l="wb">WB</span> cost (₹) <small class="te">వే బ్రిడ్జ్ ఖర్చు</small></label>
+      <div class="wrap"><span class="aff">₹</span><input id="wb" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div><div class="err"></div></div>
+    <div class="field" data-k="lf"><label for="lf"><span data-l="lf">LF / Lorry Charge</span> (₹) <small class="te">లారీ కిరాయి</small></label>
+      <div class="wrap"><span class="aff">₹</span><input id="lf" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div><div class="err"></div></div>
+    <div class="field" data-k="com"><label for="com"><span data-l="com">Commission</span> per quintal <small class="te">కమీషన్ (క్వింటాకు)</small> <span class="req">*</span></label>
+      <div class="wrap"><span class="aff">₹</span><input id="com" type="number" inputmode="decimal" min="0" step="any" value="10" placeholder="e.g. 10"><span class="aff">per quintal</span></div><div class="err"></div><div class="hint">Standard ₹10 per quintal. Change it to 20 or any amount you need.</div></div>
+    <div class="field" data-k="cd"><label for="cd"><span data-l="cd">CD / Cash Discount</span> (%) <small class="te">క్యాష్ డిస్కౌంట్</small></label>
+      <div class="wrap"><input id="cd" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><span class="aff">%</span></div><div class="err"></div><div class="hint">Calculated on the paddy value.</div></div>
+    <div class="field" data-k="oth"><label for="oth"><span data-l="oth">Other deduction</span> (₹) <small class="te">ఇతర తగ్గింపు</small></label>
+      <div class="wrap"><span class="aff">₹</span><input id="oth" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div><div class="err"></div></div>
+    <details><summary>Edit labels (abbreviations)</summary><div class="lblgrid" id="lblgrid"></div></details>
+  </section>
+
+  <div class="actions">
+    <button type="button" class="primary" id="calc">Calculate Settlement</button>
+    <button type="button" class="sec" id="reset">Reset</button>
+    <button type="button" class="pr" id="print">🖨️ Print / Save as PDF</button>
+  </div>
+</form>
+
+<div class="col sticky" id="out">
+  <div class="notice" id="notice"></div>
+  <div class="hero empty" id="hero"><div class="l">FINAL PAYABLE AMOUNT <small class="te">చెల్లించవలసిన మొత్తం</small></div><div class="a" id="heroAmt">₹0.00</div></div>
+
+  <section class="card"><h2>⚖️ Weight Calculation <small class="te">తూకం లెక్క</small></h2><ul class="flow" id="wt"></ul></section>
+
+  <section class="card"><h2>📊 Weight &amp; Deduction Columns <small class="te">బరువు &amp; తగ్గింపులు</small></h2><div class="tw" id="ledger"></div></section>
+
+  <section class="card sheet" id="sheet"></section>
+</div>
+</main>
+<footer>Cutting is 5 kg per metric ton — never per bag. Runs fully in your browser.</footer>
+
+<script>
+(function(){
+'use strict';
+/* ===== Business constants ===== */
+var BAG_KG=65, CUT_PER_TON=5, TON_RATE=80;
+
+/* ===== Editable labels (defaults keep handwritten abbreviations) ===== */
+var DEF={ham:'Hamali',ton:'Tonnage',wb:'WB',lf:'LF / Lorry Charge',com:'Commission',cd:'CD / Cash Discount',oth:'Other'};
+var HINT={ham:'Hamali',ton:'Tonnage',wb:'WB (Weigh Bridge)',lf:'LF (Lorry / Freight)',com:'Commission',cd:'CD (Cash Discount)',oth:'Other deduction'};
+var L=Object.assign({},DEF);
+
+/* ===== Helpers ===== */
+var $=function(i){return document.getElementById(i)};
+var inr=new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+var money=function(v){return '₹'+inr.format(v)};
+var fx=function(v,d){return new Intl.NumberFormat('en-IN',{maximumFractionDigits:d}).format(v)};
+var r2=function(v){return Math.round(v*100+1e-6)/100};   // each money line rounded once
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+/* ===== Calculation (pure, no DOM) ===== */
+function weights(i){
+  var gross=i.wbw;
+  var tons=gross/1000, cutting=i.cutm==='all'?tons*i.cutt+i.bags*i.cutb+i.cutk:i.cutm==='man'?i.cutk:i.cutm==='bag'?i.bags*i.cutb:tons*CUT_PER_TON, net=gross-cutting;
+  return{gross:gross,tons:tons,cutting:cutting,net:net,qtl:net/100};
+}
+function settle(i){
+  var w=weights(i), value=r2(w.qtl*i.rate);
+  var cuts={ham:r2(i.bags*i.ham),ton:r2(w.tons*i.tonr),wb:r2(i.wb),lf:r2(i.lf),com:r2(w.qtl*i.com),cd:r2(value*i.cd/100),oth:r2(i.oth)};
+  var total=r2(Object.keys(cuts).reduce(function(s,k){return s+cuts[k]},0));
+  return{w:w,value:value,cuts:cuts,total:total,final:r2(value-total)};
+}
+
+/* ===== Validation ===== */
+var F=[{id:'bags',n:'Number of bags',req:1},{id:'wbw',n:'WB weight',req:1,wbOnly:1},{id:'rate',n:'Paddy rate',req:1},{id:'com',n:'Commission',req:1},
+ {id:'cutt',n:'Cutting per ton',tonOnly:1},{id:'cutk',n:'Cutting',req:1,manOnly:1},{id:'cutb',n:'Cutting per bag',req:1,bagOnly:1},{id:'tonr',n:'Tonnage rate'},{id:'ham',n:'Hamali'},{id:'wb',n:'WB cost'},{id:'lf',n:'Lorry charge'},{id:'cd',n:'CD'},{id:'oth',n:'Other deduction'}];
+function err(id,m){var f=$(id).closest('.field');f.classList.toggle('invalid',!!m);f.querySelector('.wrap').classList.toggle('bad',!!m);f.querySelector('.err').textContent=m||''}
+function read(show){
+  var v={basis:$('basis').value,cutm:$('cutm').value},ok=true,miss=false;
+  F.forEach(function(f){
+    if((f.wbOnly&&v.basis!=='wb')||(f.manOnly&&v.cutm!=='man'&&v.cutm!=='all')||(f.bagOnly&&v.cutm!=='bag'&&v.cutm!=='all')||(f.tonOnly&&v.cutm!=='all')){err(f.id,'');v[f.id]=0;return}
+    var raw=$(f.id).value.trim(),m='',n=raw===''?NaN:Number(raw);
+    var rq=f.req&&!(v.cutm==='all'&&(f.id==='cutk'||f.id==='cutb'));
+    if(raw===''){ if(rq){miss=true;if(show)m=f.n+' is required.'} n=rq?NaN:0 }
+    else if(!isFinite(n))m='Enter a valid number.';
+    else if(n<0)m=f.n+' cannot be negative.';
+    if(m)ok=false; err(f.id,m); v[f.id]=n;
+  });
+  return{v:v,ok:ok&&!miss,bad:!ok};
+}
+
+/* ===== Reference / date ===== */
+var S={ref:'',date:''};
+function todayISO(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function dateText(){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec($('sdate').value),d=m?new Date(+m[1],+m[2]-1,+m[3]):new Date();return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
+function stamp(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};
+  S.date=dateText();
+  S.ref='PS-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())}
+
+/* ===== Rendering ===== */
+var T={'Gross Weight':'మొత్తం బరువు','Total Tons':'మొత్తం టన్నులు','− Cutting':'కటింగ్','Net Weight':'నికర బరువు','Net Quintals':'నికర క్వింటాళ్లు','Number of Bags':'బస్తాలు','Cutting':'కటింగ్','Paddy Rate':'ధాన్యం రేటు','PADDY VALUE':'ధాన్యం విలువ','TOTAL CUT':'మొత్తం ఖర్చులు','FINAL PAYABLE AMOUNT':'చెల్లించవలసిన మొత్తం','Total Weight (Gross)':'మొత్తం బరువు','Name':'పేరు','Grain Type':'ధాన్యం రకం'};
+var TK={ham:'హమాలీ',ton:'టన్నేజ్',wb:'వే బ్రిడ్జ్',lf:'లారీ కిరాయి',com:'కమీషన్',cd:'క్యాష్ డిస్కౌంట్',oth:'ఇతరాలు'};
+var tk=function(k){return TK[k]?' <small class="te">'+TK[k]+'</small>':''};
+var tl=function(a){return T[a]?' <small class="te">'+T[a]+'</small>':''};
+function li(c,a,b,sub,cls){return'<'+c+' class="'+(cls||'')+'"><span>'+a+tl(a)+(sub?'<span class="sub">'+sub+'</span>':'')+'</span><span>'+b+'</span></'+c+'>'}
+function cutTxt(i,w){
+  if(i.cutm==='man')return 'Entered manually';
+  if(i.cutm==='bag')return fx(i.bags,2)+' bags × '+fx(i.cutb,2)+' kg';
+  if(i.cutm==='all'){var p=[];
+    if(i.cutt>0)p.push(fx(w.tons,3)+' t × '+fx(i.cutt,2)+' kg');
+    if(i.cutb>0)p.push(fx(i.bags,2)+' bags × '+fx(i.cutb,2)+' kg');
+    if(i.cutk>0)p.push(fx(i.cutk,2)+' kg manual');
+    return p.join(' + ')||'No cutting'}
+  return fx(w.tons,3)+' tons × 5 kg'}
+function render(r,i){
+  var w=r.w,k=r.cuts,e=esc;S.date=dateText();var nm=$('pname').value.trim(),gr=$('grain').value.trim();
+  var basisTxt='From '+e(L.wb)+' weight';
+  $('wt').innerHTML=
+    li('li','Gross Weight',fx(w.gross,2)+' kg',basisTxt)+
+    li('li','Total Tons',fx(w.tons,3),'Gross ÷ 1000')+
+    li('li','− Cutting',fx(w.cutting,2)+' kg',cutTxt(i,w))+
+    li('li','Net Weight',fx(w.net,2)+' kg','Gross − Cutting','key')+
+    li('li','Net Quintals',fx(w.qtl,4),'Net ÷ 100');
+  // Settlement table: Particulars | Weight (kg) | Deduction (₹)
+  var tr=function(cls,a,kg,amt,sub){return '<tr class="'+cls+'"><td>'+a+tl(a)+(sub?'<span class="sub">'+sub+'</span>':'')+'</td><td class="num2">'+kg+'</td><td class="num2">'+amt+'</td></tr>'};
+  var wide=function(cls,a,val){return '<tr class="'+cls+'"><td>'+a+tl(a)+'</td><td colspan="2" class="num2">'+val+'</td></tr>'};
+  var rows=tr('','Gross Weight',fx(w.gross,2),'')+tr('','− Cutting'+' ('+cutTxt(i,w)+')',fx(w.cutting,2),'')+tr('k','Net Weight',fx(w.net,2),'');
+  ['ham','ton','wb','lf','com','cd','oth'].forEach(function(key){rows+=tr('',e(L[key])+tk(key),'','− '+money(k[key]))});
+  $('ledger').innerHTML='<table class="lg"><thead><tr><th>Particulars <small class="te">వివరాలు</small></th><th>Weight (kg) <small class="te">బరువు</small></th><th>Deduction (₹) <small class="te">తగ్గింపు</small></th></tr></thead><tbody>'+rows+tr('t','TOTAL CUT',fx(w.net,2)+' kg net','− '+money(r.total))+'</tbody></table>';
+  var cut=function(key,sub){return tr('cut',e(L[key])+tk(key),'','− '+money(k[key]),sub)};
+  $('sheet').innerHTML=
+    '<h3>MURALI KRISHNA RICE MILL</h3><div class="meta">మురళీ కృష్ణ రైస్ మిల్లు</div><div class="meta">Ref '+e(S.ref)+' • Date / తేదీ: '+e(S.date)+'</div><div class="bar"></div>'+(nm?li('div','Name',e(nm),'','line'):'')+(gr?li('div','Grain Type',e(gr),'','line'):'')+
+    li('div','Number of Bags',fx(i.bags,2),'','line')+
+    '<table class="sh"><thead><tr><th>Particulars <small class="te">వివరాలు</small></th><th>Weight (kg) <small class="te">బరువు</small></th><th>Deduction (₹) <small class="te">తగ్గింపు</small></th></tr></thead><tbody>'+
+    tr('tw','Total Weight (Gross)',fx(w.gross,2),'',fx(w.tons,3)+' tons')+
+    tr('','Cutting','− '+fx(w.cutting,2),'',cutTxt(i,w))+
+    tr('nw','Net Weight',fx(w.net,2),'')+
+    wide('','Net Quintals',fx(w.qtl,4)+' qtl')+
+    wide('','Paddy Rate',money(i.rate)+' / qtl')+
+    wide('pv','PADDY VALUE',money(r.value))+
+    '<tr class="cap"><td colspan="3">— TOTAL CUT / మొత్తం ఖర్చులు —</td></tr>'+
+    cut('ham',fx(i.bags,2)+' bags × '+money(i.ham))+cut('ton',fx(w.tons,3)+' tons × '+money(i.tonr))+cut('wb')+cut('lf')+
+    cut('com',fx(w.qtl,4)+' qtl × '+money(i.com))+cut('cd',fx(i.cd,4)+'% of paddy value')+cut('oth')+
+    tr('tot','TOTAL CUT','','− '+money(r.total))+
+    wide('fin','FINAL PAYABLE AMOUNT',money(r.final))+
+    '</tbody></table><div class="eq">Paddy Value − Total Cut = Final Payable Amount</div>';
+  $('heroAmt').textContent=money(r.final);$('hero').classList.remove('empty');
+}
+function clear(){$('wt').innerHTML='';$('ledger').innerHTML='';$('sheet').innerHTML='<div class="hint" style="text-align:center">Enter bags, rate and commission to see the settlement sheet.</div>';$('heroAmt').textContent='₹0.00';$('hero').classList.add('empty')}
+
+/* ===== Controller ===== */
+function update(show){
+  $('wbBox').hidden=$('basis').value!=='wb';var cm=$('cutm').value;$('cutBox').hidden=cm!=='man'&&cm!=='all';$('cutBagBox').hidden=cm!=='bag'&&cm!=='all';$('cutTonBox').hidden=cm!=='all';
+  var x=read(show),n=$('notice');
+  if(!x.ok){clear();
+    if(x.bad){n.textContent='Please fix the highlighted fields to see the settlement.';n.classList.add('show')}
+    else if(show){n.textContent='Please fill in the required fields.';n.classList.add('show')}
+    else n.classList.remove('show');
+    return false}
+  n.classList.remove('show'); if(!S.ref)stamp(); render(settle(x.v),x.v); return true;
+}
+function applyLabels(){
+  document.querySelectorAll('[data-l]').forEach(function(s){s.textContent=L[s.dataset.l]});
+  update(false);
+}
+Object.keys(DEF).forEach(function(k){
+  var d=document.createElement('div');
+  d.innerHTML='<span>'+HINT[k]+'</span><input type="text" maxlength="30" value="'+DEF[k]+'" aria-label="Label for '+HINT[k]+'">';
+  d.querySelector('input').addEventListener('input',function(ev){L[k]=ev.target.value.trim()||DEF[k];applyLabels()});
+  $('lblgrid').appendChild(d);
+});
+F.forEach(function(f){$(f.id).addEventListener('input',function(){update(false)})});
+$('basis').addEventListener('change',function(){update(false)});$('cutm').addEventListener('change',function(){update(false)});
+['pname','grain','sdate'].forEach(function(id){$(id).addEventListener('input',function(){update(false)})});
+$('calc').addEventListener('click',function(){stamp();if(update(true))$('out').scrollIntoView({behavior:'smooth',block:'start'})});
+$('reset').addEventListener('click',function(){F.forEach(function(f){$(f.id).value='';err(f.id,'')});$('cutm').value='ton';$('com').value='10';$('cutt').value='5';$('tonr').value='80';$('pname').value='';$('grain').value='';$('sdate').value=todayISO();S.ref='';S.date='';$('notice').classList.remove('show');update(false);$('bags').focus()});
+$('print').addEventListener('click',function(){if(update(true))window.print()});
+$('form').addEventListener('submit',function(e){e.preventDefault()});
+window.calcPaddy=settle;$('sdate').value=todayISO();   // for console testing
+clear();
+})();
+</script>
+</body>
+</html>
